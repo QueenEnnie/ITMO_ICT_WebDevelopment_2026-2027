@@ -1,0 +1,14 @@
+site_name: Веб-программирование — Сигаева Ксения
+site_url: https://queenennie.github.io/ITMO_ICT_WebDevelopment_2026-2027/
+theme:
+  name: readthedocs
+nav:
+  - Главная: index.md
+  - ЛР1. Сокеты:
+      - Отчёт: lab1/index.md
+  - ЛР2. Доска домашних заданий:
+      - Отчёт: lab2/index.md
+  - ЛР3. Распределение газет:
+      - Обзор: lab3/index.md
+      - Модель данных: lab3/model.md
+      - API: lab3/api.md

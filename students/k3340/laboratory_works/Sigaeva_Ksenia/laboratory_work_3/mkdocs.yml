@@ -1,0 +1,5 @@
+site_name: ЛР3
+nav:
+  - Главная: index.md
+  - Модель данных: model.md
+  - API: api.md
