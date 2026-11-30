@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://queenennie.github.io/ITMO_ICT_WebDevelopment_2026-2027/lab3/model/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Модель данных - Веб-программирование — Сигаева Ксения</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u041c\u043e\u0434\u0435\u043b\u044c \u0434\u0430\u043d\u043d\u044b\u0445";
+        var mkdocs_page_input_path = "lab3\\model.md";
+        var mkdocs_page_url = "/ITMO_ICT_WebDevelopment_2026-2027/lab3/model/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Веб-программирование — Сигаева Ксения
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Главная</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР1. Сокеты</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lab1/">Отчёт</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР2. Доска домашних заданий</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lab2/">Отчёт</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР3. Распределение газет</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Обзор</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Модель данных</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_2">Состав таблиц</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">Связи</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">Пример распределения</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">Проверки целостности</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_6">Изменение цены и индекса</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_7">Закрытие типографии</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/">API</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Веб-программирование — Сигаева Ксения</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">ЛР3. Распределение газет</li>
+      <li class="breadcrumb-item active">Модель данных</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="_1">Модель данных</h1>
+<p>Структура создана миграцией <code>migrations/001_init.sql</code>. Все количества — целые числа экземпляров; деньги — <code>NUMERIC(12,2)</code>, без <code>float</code>. Для сущностей используются постоянные числовые ID: изменение индекса газеты не меняет связи.</p>
+<h2 id="_2">Состав таблиц</h2>
+<table>
+<thead>
+<tr>
+<th>Таблица</th>
+<th>Основные поля</th>
+<th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>newspapers</td>
+<td>id, title, publication_index, editor_last_name, editor_first_name, editor_middle_name, current_price, is_active</td>
+<td>Индекс уникален и хранится строкой, цена неотрицательна; отчество необязательно</td>
+</tr>
+<tr>
+<td>issues</td>
+<td>id, newspaper_id, issue_date</td>
+<td>FK на газету; уникальность newspaper_id + issue_date</td>
+</tr>
+<tr>
+<td>printing_houses</td>
+<td>id, name, address, closed_at</td>
+<td>NULL в closed_at означает действующую типографию</td>
+</tr>
+<tr>
+<td>post_offices</td>
+<td>id, number, address, is_active</td>
+<td>Номер уникален и хранится строкой</td>
+</tr>
+<tr>
+<td>demands</td>
+<td>id, issue_id, post_office_id, quantity</td>
+<td>FK на выпуск и отделение; quantity &gt; 0; уникальность issue_id + post_office_id</td>
+</tr>
+<tr>
+<td>print_runs</td>
+<td>id, issue_id, printing_house_id, quantity, status</td>
+<td>FK на выпуск и типографию; quantity &gt; 0; planned / printed / cancelled</td>
+</tr>
+<tr>
+<td>allocations</td>
+<td>id, print_run_id, demand_id, quantity, status, dispatched_at</td>
+<td>Обычные FK на тираж и потребность; quantity &gt; 0; planned / dispatched; уникальность print_run_id + demand_id</td>
+</tr>
+<tr>
+<td>users</td>
+<td>id, username, name, password_hash, role, is_active</td>
+<td>Уникальный логин; reader / operator</td>
+</tr>
+<tr>
+<td>access_tokens</td>
+<td>id, user_id, token_hash, expires_at, created_at</td>
+<td>FK на пользователя; token_hash уникален; исходный токен не хранится</td>
+</tr>
+</tbody>
+</table>
+<p><code>issues.issue_date</code> — дата выпуска газеты. Выпуск — конкретная газета за определённую дату; тираж — партия этого выпуска в типографии. У выпуска собственный первичный ключ id. Пара newspaper_id + issue_date имеет ограничение уникальности, но не является составным внешним ключом. Она предложена для разграничения повторяющихся тиражей; это дополнительное проектное решение для согласования, а не указанное в задании поле.</p>
+<p><code>demands</code> хранит потребность отделения независимо от выбранной типографии. <code>allocations</code> связывает эту потребность с конкретными тиражами. Благодаря этому источник можно заменить, сохранив исходную потребность.</p>
+<h2 id="_3">Связи</h2>
+<pre><code class="language-text">Газета 1 ── N Выпуск
+Выпуск 1 ── N Тираж N ── 1 Типография
+Выпуск 1 ── N Потребность N ── 1 Почтовое отделение
+Тираж 1 ── N Распределение N ── 1 Потребность
+Пользователь 1 ── N Токен
+</code></pre>
+<ul>
+<li>Газеты и типографии связаны M:N через выпуски и тиражи. У одной газеты могут быть тиражи в разных типографиях; одна типография печатает разные газеты.</li>
+<li>Тиражи и потребности связаны M:N через распределения. Один тираж направляется в несколько отделений; одна потребность покрывается несколькими тиражами.</li>
+<li>Отдельная таблица редакторов не предлагается: задание требует только ФИО редактора газеты, без других сведений и отдельного управления редакторами.</li>
+</ul>
+<h2 id="_4">Пример распределения</h2>
+<p>Отделению № 10 нужно 100 экземпляров газеты одного выпуска. Создаётся одна потребность на 100 экземпляров. Из тиража типографии А выделяется 60 экземпляров, из тиража типографии Б — 40. Это две записи allocations с одной demand_id и разными print_run_id.</p>
+<h2 id="_5">Проверки целостности</h2>
+<ol>
+<li>У тиража и потребности должны совпадать issue_id. Сервис блокирует обе записи в транзакции, сравнивает issue_id и только затем сохраняет распределение. Обычные FK проверяют существование записей, но не равенство их выпусков.</li>
+<li>Сумма распределений тиража не может превышать его количество экземпляров.</li>
+<li>Сумма распределений потребности не может превышать требуемое количество. Недостающий остаток допускается и показывается оператору.</li>
+<li>Нельзя уменьшить размер тиража или потребности ниже уже распределённого количества.</li>
+<li>Для отменённого тиража распределения недопустимы. Нельзя назначать новые тиражи закрытой типографии.</li>
+<li>Отправить распределение можно только из напечатанного тиража. При отправке сервер устанавливает dispatched_at. CHECK требует дату отправки для dispatched и NULL для planned.</li>
+<li>Отправленные распределения не изменяются и не удаляются обычными CRUD-запросами.</li>
+<li>Ссылочные записи не удаляются каскадно вместе с газетой, типографией или отделением. Для справочников с историей применяется деактивация; физическое удаление разрешено лишь без зависимых данных.</li>
+</ol>
+<p>Положительные количества, допустимые статусы, уникальность и внешние ключи задаются ограничениями PostgreSQL. Совпадение выпуска проверяется сервисом в той же транзакции, что и запись распределения. Изменение issue_id у тиража или потребности с распределениями запрещается сервисом; все такие операции используют одинаковые блокировки. Суммы и зависимости от состояния других записей проверяются в транзакциях: блокируются соответствующие тиражи и потребности через SELECT FOR UPDATE в определённом порядке. Обычный CHECK не проверяет сумму других строк.</p>
+<h2 id="_6">Изменение цены и индекса</h2>
+<p>Текущие цена и индекс изменяются в newspapers. Все связи используют ID, поэтому изменение индекса не ломает тиражи и распределения. Справка показывает текущие значения. История цен и индексов не включена в базовую схему: необходимость исторической справки нужно отдельно подтвердить.</p>
+<h2 id="_7">Закрытие типографии</h2>
+<p>Предлагаемый процесс:</p>
+<ol>
+<li>Оператор запрашивает список будущих тиражей и распределений закрываемой типографии.</li>
+<li>Выбирает действующие типографии-получатели работы; автоматическое распределение по мощности не предлагается, поскольку мощность не задана в условиях.</li>
+<li>Сервер в одной транзакции блокирует исходную типографию, выбранные типографии и связанные плановые записи, затем повторно проверяет условия.</li>
+<li>Каждый ещё не напечатанный тираж получает новую типографию; количество, газета, выпуск и связи с потребностями сохраняются.</li>
+<li>Если есть напечатанные тиражи с неотправленными распределениями, закрытие отклоняется до завершения отправки или отдельно согласованного урегулирования остатка.</li>
+<li>Исторические тиражи и отправленные распределения сохраняют исходную типографию; проставляется closed_at.</li>
+</ol>
+<p>Все операции создания и изменения тиражей должны использовать тот же протокол блокировок типографии, иначе параллельный запрос сможет назначить работу в момент закрытия. Если перенос не выполнен полностью, закрытие откатывается.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Обзор"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../api/" class="btn btn-neutral float-right" title="API">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../api/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

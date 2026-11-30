@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://queenennie.github.io/ITMO_ICT_WebDevelopment_2026-2027/lab3/api/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>API - Веб-программирование — Сигаева Ксения</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "API";
+        var mkdocs_page_input_path = "lab3\\api.md";
+        var mkdocs_page_url = "/ITMO_ICT_WebDevelopment_2026-2027/lab3/api/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Веб-программирование — Сигаева Ксения
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Главная</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР1. Сокеты</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lab1/">Отчёт</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР2. Доска домашних заданий</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lab2/">Отчёт</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР3. Распределение газет</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Обзор</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../model/">Модель данных</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">API</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_1">Авторизация</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#crud">CRUD</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">Вложенные объекты</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">Запросы из варианта</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">Справка и отчёт</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">Выпуски</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Веб-программирование — Сигаева Ксения</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">ЛР3. Распределение газет</li>
+      <li class="breadcrumb-item active">API</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="api">Проект API</h1>
+<p>Формат запросов и ответов - JSON. Защищённые запросы передают <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+<h2 id="_1">Авторизация</h2>
+<table>
+<thead>
+<tr>
+<th>Метод и адрес</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST /api/auth/register</td>
+<td>Регистрация читателя API</td>
+</tr>
+<tr>
+<td>POST /api/auth/login</td>
+<td>Проверка пароля и выдача токена</td>
+</tr>
+<tr>
+<td>POST /api/auth/logout</td>
+<td>Отзыв текущего токена</td>
+</tr>
+<tr>
+<td>GET /api/auth/me</td>
+<td>Текущий пользователь и роль</td>
+</tr>
+</tbody>
+</table>
+<p>Чтение доступно авторизованным пользователям, изменения - оператору. Авторизация реализована на Go: случайные токены со сроком действия, в PostgreSQL хранятся только их хеши.</p>
+<p>Реализованы регистрация, вход, выход и получение текущего пользователя. Самостоятельная регистрация создаёт роль <code>reader</code>; роль <code>operator</code> назначается отдельно администратором БД.</p>
+<h2 id="crud">CRUD</h2>
+<p>Для ресурсов <code>newspapers</code>, <code>issues</code>, <code>printing-houses</code>, <code>post-offices</code>, <code>demands</code>, <code>print-runs</code>, <code>allocations</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Адрес</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>/api/{resource}</td>
+<td>Список по 20 записей, параметр <code>page</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/api/{resource}</td>
+<td>Создание</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>/api/{resource}/{id}</td>
+<td>Детальная информация</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>/api/{resource}/{id}</td>
+<td>Частичное изменение газет, типографий и отделений</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>/api/{resource}/{id}</td>
+<td>Удаление, если нет зависимых записей; тиражи и распределения не удаляются</td>
+</tr>
+</tbody>
+</table>
+<p>Изменение состояний выполняется отдельными операциями. При регистрации создаётся роль <code>reader</code>. Чтобы создать оператора, администратор БД после регистрации может выполнить <code>UPDATE users SET role='operator' WHERE username='имя_пользователя';</code>. Публичного назначения роли нет.</p>
+<table>
+<thead>
+<tr>
+<th>Дополнительная операция</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET /api/printing-houses/{id}/closure-plan</td>
+<td>Что требуется перенести перед закрытием</td>
+</tr>
+<tr>
+<td>POST /api/printing-houses/{id}/close</td>
+<td>Перенести все плановые тиражи в одну действующую типографию и закрыть исходную; JSON <code>{"target_id": 2}</code></td>
+</tr>
+<tr>
+<td>POST /api/print-runs/{id}/complete</td>
+<td>Зафиксировать печать тиража</td>
+</tr>
+<tr>
+<td>POST /api/allocations/{id}/dispatch</td>
+<td>Зафиксировать отправку экземпляров</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">Вложенные объекты</h2>
+<p><strong>1:N:</strong> <code>GET /api/printing-houses/{id}/details</code> возвращает типографию и вложенный список тиражей с данными газеты.</p>
+<p><strong>M:N:</strong> <code>GET /api/newspapers/{id}/printing-houses</code> возвращает газету и вложенный список уникальных типографий, связанных через выпуски и тиражи. Несколько тиражей одной типографии не создают повторов самой типографии. Отменённые тиражи не учитываются.</p>
+<p>Пример формы ответа M:N (условные значения, не загружаемые записи):</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Городская газета&quot;,
+  &quot;printing_houses&quot;: [
+    {&quot;id&quot;: 2, &quot;name&quot;: &quot;Типография А&quot;, &quot;address&quot;: &quot;Адрес А&quot;},
+    {&quot;id&quot;: 3, &quot;name&quot;: &quot;Типография Б&quot;, &quot;address&quot;: &quot;Адрес Б&quot;}
+  ]
+}
+</code></pre>
+<h2 id="_3">Запросы из варианта</h2>
+<table>
+<thead>
+<tr>
+<th>Требование</th>
+<th>Предлагаемый запрос</th>
+<th>Правило расчёта</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Адреса печати газеты заданного наименования</td>
+<td>GET /api/analytics/printing-addresses?title=…</td>
+<td>Уникальные типографии и адреса через выпуски и напечатанные тиражи; также доступен <code>newspaper_id</code></td>
+</tr>
+<tr>
+<td>Фамилия редактора газеты с наибольшим тиражом в типографии</td>
+<td>GET /api/analytics/largest-circulation?printing_house_id=…</td>
+<td>Максимальный отдельный напечатанный тираж; при равенстве вернуть все максимумы</td>
+</tr>
+<tr>
+<td>Адреса отделений, получающих газету дороже заданной цены</td>
+<td>GET /api/analytics/post-offices?min_price=…</td>
+<td>current_price &gt; min_price, уникальные отделения через распределения</td>
+</tr>
+<tr>
+<td>Газеты и номера отделений, куда поступает меньше заданного количества</td>
+<td>GET /api/analytics/small-deliveries?max_quantity=…</td>
+<td>Суммировать распределения по газете и отделению за период, затем HAVING SUM(quantity) &lt; max_quantity</td>
+</tr>
+<tr>
+<td>Куда поступает газета, напечатанная по заданному адресу</td>
+<td>GET /api/analytics/destinations?newspaper_id=…&amp;printing_address=…</td>
+<td>Фильтр по газете и адресу типографии, группировка по отделениям</td>
+</tr>
+</tbody>
+</table>
+<p>Первые два запроса учитывают только напечатанные тиражи. Запросы о поступлениях учитывают только отправленные распределения. Периодические фильтры в этой версии не предусмотрены.</p>
+<p>«Самый большой тираж» означает максимальную отдельную партию. Отделения с нулевым поступлением в запрос «меньше заданного количества» не включаются, поскольку газета туда не поступает.</p>
+<h2 id="_4">Справка и отчёт</h2>
+<p><code>GET /api/newspapers/{id}/certificate</code> — название, текущий индекс, текущая цена и дата формирования справки.</p>
+<p><code>GET /api/reports/distribution</code> — по каждой типографии за всё время:</p>
+<ul>
+<li>общее количество напечатанных экземпляров;</li>
+<li>количество экземпляров каждого наименования;</li>
+<li>газеты и количество фактически отправленных экземпляров по каждому почтовому отделению;</li>
+</ul>
+<p>Тиражи и отправки агрегируются отдельно перед объединением: прямой JOIN одного тиража с несколькими распределениями не должен многократно увеличить его количество в итогах. В отчёт включаются и закрытые типографии, если в периоде у них есть данные. При отсутствии записей возвращаются нулевые итоги и пустые списки.</p>
+<h2 id="_5">Выпуски</h2>
+<p>Ресурс /api/issues хранит newspaper_id и issue_date. Тиражи и потребности принимают issue_id. При создании или изменении распределения сервер проверяет равенство issue_id у выбранных тиража и потребности в транзакции с блокировками; несовпадение возвращает ошибку 422. Переназначение выпуска у связанных записей запрещается. Уникальность пары газета + дата исключает повторное создание одного выпуска.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../model/" class="btn btn-neutral float-left" title="Модель данных"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../model/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
