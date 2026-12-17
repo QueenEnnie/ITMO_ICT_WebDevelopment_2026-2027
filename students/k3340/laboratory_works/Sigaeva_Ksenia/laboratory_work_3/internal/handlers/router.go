@@ -17,6 +17,8 @@ func NewRouter(pool *pgxpool.Pool) http.Handler {
 	mux.HandleFunc("POST /api/auth/login", auth.login)
 	mux.HandleFunc("POST /api/auth/logout", auth.logout)
 	mux.HandleFunc("GET /api/auth/me", auth.me)
+	mux.HandleFunc("PATCH /api/auth/me", auth.updateMe)
+	mux.HandleFunc("POST /api/auth/password", auth.changePassword)
 	mux.HandleFunc("GET /api/analytics/{name}", a.analytics)
 	mux.HandleFunc("GET /api/reports/distribution", a.report)
 	mux.HandleFunc("POST /api/print-runs/{id}/complete", a.completeRun)
@@ -44,7 +46,7 @@ func NewRouter(pool *pgxpool.Pool) http.Handler {
 		}
 		health(w)
 	})
-	return mux
+	return withCORS(mux)
 }
 
 func health(w http.ResponseWriter) {

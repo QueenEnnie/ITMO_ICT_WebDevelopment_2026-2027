@@ -199,6 +199,88 @@ func (h *authHandler) me(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+func (h *authHandler) updateMe(w http.ResponseWriter, r *http.Request) {
+	userID, _, err := h.authenticate(r)
+	if err != nil {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "unauthorized"})
+		return
+	}
+	var input struct {
+		Username *string `json:"username"`
+		Name     *string `json:"name"`
+	}
+	if !readJSON(w, r, &input) {
+		return
+	}
+	if input.Username == nil && input.Name == nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "empty update"})
+		return
+	}
+	if input.Username != nil {
+		*input.Username = strings.TrimSpace(*input.Username)
+		if *input.Username == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "username is required"})
+			return
+		}
+	}
+	if input.Name != nil {
+		*input.Name = strings.TrimSpace(*input.Name)
+		if *input.Name == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "name is required"})
+			return
+		}
+	}
+	var username, name, role string
+	err = h.db.QueryRow(r.Context(), `
+		UPDATE users
+		SET username = COALESCE($1, username), name = COALESCE($2, name)
+		WHERE id = $3
+		RETURNING username, name, role
+	`, input.Username, input.Name, userID).Scan(&username, &name, &role)
+	if err != nil {
+		writeJSON(w, http.StatusConflict, map[string]string{"error": "username is unavailable"})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"id": userID, "username": username, "name": name, "role": role,
+	})
+}
+
+func (h *authHandler) changePassword(w http.ResponseWriter, r *http.Request) {
+	userID, _, err := h.authenticate(r)
+	if err != nil {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "unauthorized"})
+		return
+	}
+	var input struct {
+		CurrentPassword string `json:"current_password"`
+		NewPassword     string `json:"new_password"`
+	}
+	if !readJSON(w, r, &input) {
+		return
+	}
+	if len([]rune(input.NewPassword)) < 8 {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "password must contain at least 8 characters"})
+		return
+	}
+	var currentHash string
+	if h.db.QueryRow(r.Context(), "SELECT password_hash FROM users WHERE id=$1", userID).Scan(&currentHash) != nil ||
+		bcrypt.CompareHashAndPassword([]byte(currentHash), []byte(input.CurrentPassword)) != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "current password is incorrect"})
+		return
+	}
+	newHash, err := bcrypt.GenerateFromPassword([]byte(input.NewPassword), bcrypt.DefaultCost)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid password"})
+		return
+	}
+	if _, err = h.db.Exec(r.Context(), "UPDATE users SET password_hash=$1 WHERE id=$2", string(newHash), userID); err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "database error"})
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
 func (h *authHandler) logout(w http.ResponseWriter, r *http.Request) {
 	_, hash, err := h.authenticate(r)
 	if err != nil {
