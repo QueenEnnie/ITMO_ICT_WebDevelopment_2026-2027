@@ -1,192 +1,154 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="None">
-        
-        
-        <link rel="shortcut icon" href="img/favicon.ico">
-        <title>ЛР3</title>
-        <link href="css/bootstrap.min.css" rel="stylesheet">
-        <link href="css/fontawesome.min.css" rel="stylesheet">
-        <link href="css/brands.min.css" rel="stylesheet">
-        <link href="css/solid.min.css" rel="stylesheet">
-        <link href="css/v4-font-face.min.css" rel="stylesheet">
-        <link href="css/base.css" rel="stylesheet">
-        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
-        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script>hljs.highlightAll();</script> 
-    </head>
-
-    <body class="homepage">
-        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
-            <div class="container">
-                <a class="navbar-brand" href=".">ЛР3</a>
-                <!-- Expander button -->
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <!-- Expanded navigation -->
-                <div id="navbar-collapse" class="navbar-collapse collapse">
-                        <!-- Main navigation -->
-                        <ul class="nav navbar-nav">
-                            <li class="nav-item">
-                                <a href="." class="nav-link active" aria-current="page">Главная</a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="model/" class="nav-link">Модель данных</a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="api/" class="nav-link">API</a>
-                            </li>
-                        </ul>
-
-                    <ul class="nav navbar-nav ms-md-auto">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
-                                <i class="fa fa-search"></i> Search
-                            </a>
-                        </li>
-                            <li class="nav-item">
-                                <a rel="prev" class="nav-link disabled">
-                                    <i class="fa fa-arrow-left"></i> Previous
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a rel="next" href="model/" class="nav-link">
-                                    Next <i class="fa fa-arrow-right"></i>
-                                </a>
-                            </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="container">
-            <div class="row">
-                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
-    <div class="navbar-header">
-        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
-            <span class="fa fa-angle-down"></span>
-        </button>
-    </div>
-
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="None" /><link rel="canonical" href="https://queenennie.github.io/ITMO_ICT_WebDevelopment_2026-2027/" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Веб-программирование — Сигаева Ксения</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
-    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
-        <ul class="nav flex-column">
-            
-            <li class="nav-item" data-bs-level="1"><a href="#3" class="nav-link">Лабораторная работа 3</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            
-            <li class="nav-item" data-bs-level="1"><a href="#_1" class="nav-link">Распределение газет по почтовым отделениям.</a>
-              <ul class="nav flex-column">
-            <li class="nav-item" data-bs-level="2"><a href="#_2" class="nav-link">Важные блоки программы</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-              </ul>
-            </li>
-        </ul>
-    </div>
-</div></div>
-                    <div class="col-md-9" role="main">
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u0413\u043b\u0430\u0432\u043d\u0430\u044f";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = "/ITMO_ICT_WebDevelopment_2026-2027/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
 
-<h1 id="3">Лабораторная работа 3</h1>
-<h1 id="_1">Распределение газет по почтовым отделениям.</h1>
-<p>Система хранит газеты, выпуски, типографии, почтовые отделения, их потребности, тиражи и распределения. Один выпуск может печататься в нескольких типографиях и поступать в одно отделение из разных источников. При закрытии типографии плановые тиражи переносятся в действующую типографию.</p>
-<p>Сервер написан на Go, использует PostgreSQL и возвращает JSON. Пользователь регистрируется как читатель, получает токен при входе. Оператор может изменять данные.</p>
-<p>В <a href="model/">модели данных</a> описаны таблицы и ограничения. <a href="api/">Описание API</a> содержит маршруты, права, пять запросов по варианту, справку и отчёт. <a href="schema.dbml">DBML-схему</a> можно открыть в dbdiagram.io.</p>
-<h2 id="_2">Важные блоки программы</h2>
-<p><code>cmd/app/main.go</code> открывает подключение к БД и запускает HTTP-сервер. <code>internal/db/db.go</code> читает <code>DATABASE_URL</code>, создаёт пул соединений и проверяет его. <code>internal/handlers/router.go</code> связывает адреса API с обработчиками.</p>
-<p><code>internal/handlers/auth.go</code> регистрирует читателя, проверяет пароль bcrypt и выдаёт случайный токен. В <code>access_tokens</code> хранится SHA-256-хеш токена и время истечения. <code>internal/handlers/resources.go</code> выполняет операции с таблицами; создание распределения блокирует тираж и потребность в транзакции, проверяет общий выпуск и остатки количеств. <code>internal/handlers/operations.go</code> переводит тираж и распределение в следующие состояния и переносит плановые тиражи при закрытии типографии. <code>internal/handlers/analytics.go</code> содержит пять запросов варианта, справку и отчёт. <code>internal/handlers/nested.go</code> возвращает связи 1:N и M:N в JSON.</p>
-<p>Обычный пользователь может читать данные, оператор - изменять их. Публичная регистрация всегда создаёт читателя, назначение оператора выполняется администратором БД.</p>
-<p>Для запуска создайте базу PostgreSQL, выполните <code>migrations/001_init.sql</code>, задайте <code>DATABASE_URL</code> и запустите <code>go run ./cmd/app</code> из каталога лабораторной работы. Проверка доступности сервера и БД — <code>GET /api/health</code>.</p></div>
-            </div>
-        </div>
+<body class="wy-body-for-nav" role="document">
 
-        <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
-        </footer>
-        <script src="js/bootstrap.bundle.min.js"></script>
-        <script>
-            var base_url = ".",
-                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
-        </script>
-        <script src="js/base.js"></script>
-        <script src="search/main.js"></script>
-
-        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="searchModalLabel">Search</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p>From here you can search these documents. Enter your search terms below.</p>
-                <form>
-                    <div class="form-group">
-                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
-                    </div>
-                </form>
-                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
-            </div>
-            <div class="modal-footer">
-            </div>
-        </div>
-    </div>
-</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th style="width: 20%;">Keys</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="help shortcut"><kbd>?</kbd></td>
-                    <td>Open this help</td>
-                  </tr>
-                  <tr>
-                    <td class="next shortcut"><kbd>n</kbd></td>
-                    <td>Next page</td>
-                  </tr>
-                  <tr>
-                    <td class="prev shortcut"><kbd>p</kbd></td>
-                    <td>Previous page</td>
-                  </tr>
-                  <tr>
-                    <td class="search shortcut"><kbd>s</kbd></td>
-                    <td>Search</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="modal-footer">
-            </div>
-        </div>
-    </div>
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> Веб-программирование — Сигаева Ксения
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
 </div>
+      </div>
 
-    </body>
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Главная</a>
+    <ul class="current">
+    </ul>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР1. Сокеты</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="lab1/">Отчёт</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР2. Доска домашних заданий</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="lab2/">Отчёт</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР3. Распределение газет</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="lab3/">Обзор</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="lab3/model/">Модель данных</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="lab3/api/">API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР4. Интерфейс распределения газет</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="lab4/">Отчёт</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">Веб-программирование — Сигаева Ксения</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Главная</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="-">Лабораторные работы по веб-программированию</h1>
+<p><strong>Сигаева Ксения</strong>, группа <strong>K3340</strong>, номер в журнале <strong>26</strong>.</p>
+<p>Здесь собраны отчёты по лабораторным работам. Выберите работу в меню слева:</p>
+<ul>
+<li><a href="lab1/">ЛР1. Работа с сокетами</a> — обмен по UDP и TCP, HTTP-сервер, чат и журнал оценок.</li>
+<li><a href="lab2/">ЛР2. Доска домашних заданий</a> — веб-приложение для учителя и ученика.</li>
+<li><a href="lab3/">ЛР3. Распределение газет</a> — REST API, модель данных, аналитические запросы и отчёт.</li>
+<li><a href="lab4/">ЛР4. Интерфейс распределения газет</a> — клиентское приложение на Vue для API ЛР3.</li>
+</ul>
+<p>Для ЛР3 отдельно доступны <a href="lab3/model/">модель данных</a> и <a href="lab3/api/">описание API</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="lab1/" class="btn btn-neutral float-right" title="Отчёт">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+      <span><a href="lab1/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
 </html>
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-12-17 15:04:06.142113+00:00
+Build Date UTC : 2026-12-17 15:08:14.460595+00:00
 -->

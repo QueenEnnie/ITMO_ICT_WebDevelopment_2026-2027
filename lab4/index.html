@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://queenennie.github.io/ITMO_ICT_WebDevelopment_2026-2027/lab4/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Отчёт - Веб-программирование — Сигаева Ксения</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u041e\u0442\u0447\u0451\u0442";
+        var mkdocs_page_input_path = "lab4\\index.md";
+        var mkdocs_page_url = "/ITMO_ICT_WebDevelopment_2026-2027/lab4/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Веб-программирование — Сигаева Ксения
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Главная</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР1. Сокеты</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../lab1/">Отчёт</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР2. Доска домашних заданий</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../lab2/">Отчёт</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР3. Распределение газет</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../lab3/">Обзор</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../lab3/model/">Модель данных</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../lab3/api/">API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">ЛР4. Интерфейс распределения газет</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Отчёт</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_1">Интерфейсы</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">Работа клиента</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">Запуск</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Веб-программирование — Сигаева Ксения</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">ЛР4. Интерфейс распределения газет</li>
+      <li class="breadcrumb-item active">Отчёт</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="4">Лабораторная работа 4. Интерфейс распределения газет</h1>
+<p>Клиентское приложение для системы распределения газет по почтовым отделениям. Интерфейс написан на Vue 3 с Vue Router и Vuetify. Он обращается к Go API лабораторной работы 3; данные хранятся на сервере в PostgreSQL.</p>
+<h2 id="_1">Интерфейсы</h2>
+<table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Возможности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Главная страница</td>
+<td>Переход к газетам, типографиям, почтовым отделениям, распределению, аналитике и отчёту.</td>
+</tr>
+<tr>
+<td>Учётная запись</td>
+<td>Регистрация читателя, вход по логину и паролю, просмотр и изменение профиля, смена пароля, выход.</td>
+</tr>
+<tr>
+<td>Газеты и выпуски</td>
+<td>Список и карточка газеты, её индекс, редактор и текущая цена; просмотр выпусков и справка. Оператор создаёт газеты и выпуски, изменяет сведения о газете.</td>
+</tr>
+<tr>
+<td>Типографии и тиражи</td>
+<td>Список и карточка типографии с адресом, состоянием и тиражами. Оператор добавляет типографию, планирует и завершает тираж, просматривает план закрытия и закрывает типографию с переносом плановых тиражей.</td>
+</tr>
+<tr>
+<td>Почтовые отделения и потребности</td>
+<td>Список отделений с номерами и адресами, просмотр потребностей по выпускам. Оператор добавляет отделения и задаёт потребность в экземплярах.</td>
+</tr>
+<tr>
+<td>Распределение и отправка</td>
+<td>Для выбранного выпуска отображаются потребности, тиражи, назначения и остатки. Оператор назначает экземпляры из тиража отделению и отмечает отправку.</td>
+</tr>
+<tr>
+<td>Аналитические запросы</td>
+<td>Формы для пяти запросов варианта 6; результат появляется на той же странице.</td>
+</tr>
+<tr>
+<td>Отчёт по типографиям</td>
+<td>Сводка по тиражам, газетам и фактическим отправкам в почтовые отделения.</td>
+</tr>
+</tbody>
+</table>
+<p>Читатель просматривает данные. Действия изменения доступны пользователю с ролью <code>operator</code>.</p>
+<h2 id="_2">Работа клиента</h2>
+<p>В <code>src/main.js</code> заданы маршруты страниц и проверка авторизации перед переходом к закрытым разделам. <code>src/App.vue</code> содержит общую оболочку приложения и меню. Компоненты страниц находятся в <code>src/views/</code>.</p>
+<p><code>src/api.js</code> выполняет запросы <code>fetch</code> к API, добавляет токен в заголовок <code>Authorization: Bearer ...</code>, преобразует ответы JSON и показывает ошибки. Токен хранится в <code>sessionStorage</code> до закрытия вкладки или выхода. При ответе <code>401</code> клиент удаляет недействительный токен. Для запросов из браузера сервер ЛР3 разрешает CORS.</p>
+<p>Основные маршруты API:</p>
+<table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Маршруты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Учётная запись</td>
+<td><code>POST /api/auth/register</code>, <code>POST /api/auth/login</code>, <code>GET/PATCH /api/auth/me</code>, <code>POST /api/auth/password</code>, <code>POST /api/auth/logout</code></td>
+</tr>
+<tr>
+<td>Газеты и выпуски</td>
+<td><code>/api/newspapers</code>, <code>/api/issues</code>, <code>GET /api/newspapers/{id}/certificate</code></td>
+</tr>
+<tr>
+<td>Типографии и тиражи</td>
+<td><code>/api/printing-houses</code>, <code>/api/print-runs</code>, <code>GET /api/printing-houses/{id}/details</code>, <code>GET /api/printing-houses/{id}/closure-plan</code>, <code>POST /api/printing-houses/{id}/close</code>, <code>POST /api/print-runs/{id}/complete</code></td>
+</tr>
+<tr>
+<td>Отделения и распределение</td>
+<td><code>/api/post-offices</code>, <code>/api/demands</code>, <code>/api/allocations</code>, <code>POST /api/allocations/{id}/dispatch</code></td>
+</tr>
+<tr>
+<td>Запросы и отчёт</td>
+<td><code>GET /api/analytics/{name}</code>, <code>GET /api/reports/distribution</code></td>
+</tr>
+</tbody>
+</table>
+<p>Подробные параметры и ответы сервера приведены в <a href="../lab3/api/">описании API ЛР3</a>.</p>
+<h2 id="_3">Запуск</h2>
+<p>Сначала запустите API ЛР3 с настроенной переменной <code>DATABASE_URL</code>:</p>
+<pre><code class="language-powershell">cd ../laboratory_work_3
+go run ./cmd/app
+</code></pre>
+<p>В другом терминале из папки <code>laboratory_work_4</code> запустите клиент:</p>
+<pre><code class="language-powershell">npm install
+npm run dev
+</code></pre>
+<p>Откройте <code>http://127.0.0.1:5173</code>. По умолчанию клиент обращается к API по адресу <code>http://127.0.0.1:8080</code>. Другой адрес задаётся переменной <code>VITE_API_URL</code>. Отдельная практика 4.2 находится в <code>laboratory_work_4/practice_4_2</code>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../lab3/api/" class="btn btn-neutral float-left" title="API"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../lab3/api/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
