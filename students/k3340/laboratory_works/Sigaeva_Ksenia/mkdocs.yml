@@ -12,3 +12,5 @@ nav:
       - Обзор: lab3/index.md
       - Модель данных: lab3/model.md
       - API: lab3/api.md
+  - ЛР4. Интерфейс распределения газет:
+      - Отчёт: lab4/index.md
