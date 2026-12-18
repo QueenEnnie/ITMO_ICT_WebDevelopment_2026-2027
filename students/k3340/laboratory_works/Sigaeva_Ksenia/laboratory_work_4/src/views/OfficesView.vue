@@ -1,5 +1,5 @@
 <script setup>
-import { computed, inject, onMounted, reactive, ref, watch } from 'vue'
+import { computed, inject, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { all, apiError, auth, create, formatDate, list, update } from '../api'
 
 const notify = inject('notify')
@@ -8,6 +8,7 @@ const demands = ref([])
 const issues = ref([])
 const papers = ref([])
 const selected = ref(null)
+const detailSection = ref(null)
 const page = ref(1)
 const loading = ref(false)
 const saving = ref(false)
@@ -56,6 +57,12 @@ function issueName(issueId) {
   const issue = issues.value.find((item) => item.id === issueId)
   if (!issue) return `Выпуск № ${issueId}`
   return `${papers.value.find((paper) => paper.id === issue.newspaper_id)?.title || 'Газета'} · ${formatDate(issue.issue_date)}`
+}
+
+async function selectOffice(office) {
+  selected.value = office
+  await nextTick()
+  detailSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 function openOffice(office = null) {
@@ -108,7 +115,6 @@ async function addDemand() {
 </script>
 
 <template>
-  <div class="eyebrow">ПОЛУЧАТЕЛИ ГАЗЕТ</div>
   <div class="d-flex justify-space-between align-center flex-wrap ga-3 mb-1">
     <h1 class="page-title">Почтовые отделения</h1>
     <v-btn
@@ -121,10 +127,10 @@ async function addDemand() {
     </v-btn>
   </div>
   <p class="page-subtitle">
-    Номера, адреса и количество экземпляров, необходимое каждому отделению по выпускам.
+    Выберите отделение из списка, чтобы посмотреть адрес и потребность в экземплярах.
   </p>
   <v-row>
-    <v-col cols="12" md="5">
+    <v-col cols="12">
       <v-card class="surface-card">
         <div class="pa-5"><h2 class="section-title">Отделения</h2></div>
         <v-progress-linear v-if="loading" indeterminate color="primary" />
@@ -134,7 +140,7 @@ async function addDemand() {
             :key="office.id"
             :title="`Отделение № ${office.number}`"
             :subtitle="office.address"
-            @click="selected = office"
+            @click="selectOffice(office)"
           >
             <template #append>
               <v-chip
@@ -150,49 +156,50 @@ async function addDemand() {
         </v-list>
         <div v-else-if="!loading" class="empty-state">Отделений пока нет</div>
         <div class="pa-4 d-flex justify-space-between">
-          <v-btn variant="tonal" :disabled="page === 1" @click="page--">Назад</v-btn>
-          <v-btn variant="tonal" :disabled="offices.length < 20" @click="page++">
+          <v-btn variant="outlined" :disabled="page === 1" @click="page--">Назад</v-btn>
+          <v-btn variant="outlined" :disabled="offices.length < 20" @click="page++">
             Далее
           </v-btn>
         </div>
       </v-card>
     </v-col>
-    <v-col cols="12" md="7">
-      <v-card v-if="selected" class="surface-card detail-card pa-6">
-        <div class="eyebrow">КАРТОЧКА ОТДЕЛЕНИЯ</div>
-        <h2 class="section-title">Отделение № {{ selected.number }}</h2>
-        <p class="muted mt-2">{{ selected.address }}</p>
-        <div v-if="auth.user?.role === 'operator'" class="page-actions my-5">
-          <v-btn color="primary" variant="tonal" @click="openOffice(selected)">
-            Изменить
-          </v-btn>
-          <v-btn color="primary" @click="demandDialog = true">Задать потребность</v-btn>
-        </div>
-        <v-divider class="mb-4" />
-        <h3 class="section-title mb-3" style="font-size: 17px">
-          Потребности по выпускам
-        </h3>
-        <div v-if="officeDemands.length" class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Выпуск</th>
-                <th>Экземпляры</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="demand in officeDemands" :key="demand.id">
-                <td>{{ issueName(demand.issue_id) }}</td>
-                <td class="mono">{{ demand.quantity }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p v-else class="muted">Потребности ещё не заданы.</p>
-      </v-card>
-      <v-card v-else class="surface-card empty-state">
-        Выберите отделение из списка
-      </v-card>
+    <v-col v-if="selected" cols="12">
+      <section ref="detailSection">
+        <v-card class="surface-card pa-6">
+          <div class="eyebrow">КАРТОЧКА ОТДЕЛЕНИЯ</div>
+          <h2 class="section-title">Отделение № {{ selected.number }}</h2>
+          <p class="muted mt-2">{{ selected.address }}</p>
+          <div v-if="auth.user?.role === 'operator'" class="page-actions my-5">
+            <v-btn color="primary" variant="tonal" @click="openOffice(selected)">
+              Изменить
+            </v-btn>
+            <v-btn color="primary" @click="demandDialog = true">
+              Задать потребность
+            </v-btn>
+          </div>
+          <v-divider class="mb-4" />
+          <h3 class="section-title mb-3" style="font-size: 17px">
+            Потребности по выпускам
+          </h3>
+          <div v-if="officeDemands.length" class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Выпуск</th>
+                  <th>Экземпляры</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="demand in officeDemands" :key="demand.id">
+                  <td>{{ issueName(demand.issue_id) }}</td>
+                  <td class="mono">{{ demand.quantity }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p v-else class="muted">Потребности ещё не заданы.</p>
+        </v-card>
+      </section>
     </v-col>
   </v-row>
   <v-dialog v-model="officeDialog" max-width="520">

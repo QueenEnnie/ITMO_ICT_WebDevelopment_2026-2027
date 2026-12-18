@@ -18,33 +18,28 @@ const loading = ref(false)
 const queries = [
   {
     id: 'printing-addresses',
-    title: 'Адреса печати газеты',
+    title: 'Где печатается газета',
     hint: 'Где напечатана выбранная газета?',
-    icon: 'mdi-map-marker-radius-outline',
   },
   {
     id: 'largest-circulation',
     title: 'Наибольший тираж',
     hint: 'Редактор газеты с максимальным отдельным тиражом в типографии.',
-    icon: 'mdi-chart-bar',
   },
   {
     id: 'post-offices',
-    title: 'Дороже указанной цены',
+    title: 'Газеты дороже указанной цены',
     hint: 'Адреса отделений, получивших дорогие газеты.',
-    icon: 'mdi-currency-rub',
   },
   {
     id: 'small-deliveries',
     title: 'Малые поставки',
-    hint: 'Какие газеты поступили в отделения в количестве меньше порога?',
-    icon: 'mdi-package-variant',
+    hint: 'Поставки газет в отделения суммарным количеством меньше заданного порога.',
   },
   {
     id: 'destinations',
     title: 'Направления газеты',
     hint: 'Куда поступила газета, напечатанная по указанному адресу?',
-    icon: 'mdi-truck-outline',
   },
 ]
 const paperOptions = computed(() =>
@@ -112,23 +107,19 @@ async function runQuery() {
 </script>
 
 <template>
-  <div class="eyebrow">ЗАПРОСЫ ПО ВАРИАНТУ 6</div>
-  <h1 class="page-title">Аналитические запросы</h1>
-  <p class="page-subtitle">
-    Пять запросов по распределению газет. Выберите вопрос, задайте параметры и получите
-    ответ из PostgreSQL.
-  </p>
+  <h1 class="page-title">Справки по распределению</h1>
+  <p class="page-subtitle">Выберите справку, задайте параметры и нажмите «Показать».</p>
   <v-row>
     <v-col cols="12" md="4">
       <v-card class="surface-card pa-3">
         <v-list nav>
           <v-list-item
-            v-for="(query, index) in queries"
+            v-for="query in queries"
             :key="query.id"
             :active="active === query.id"
-            :prepend-icon="query.icon"
-            :title="`${index + 1}. ${query.title}`"
-            rounded="lg"
+            :title="query.title"
+            rounded="sm"
+            class="reference-item"
             @click="selectQuery(query.id)"
           />
         </v-list>
@@ -136,9 +127,6 @@ async function runQuery() {
     </v-col>
     <v-col cols="12" md="8">
       <v-card class="surface-card pa-6">
-        <div class="eyebrow">
-          ВОПРОС {{ queries.findIndex((query) => query.id === active) + 1 }} ИЗ 5
-        </div>
         <h2 class="section-title mb-2">{{ selectedQuery.title }}</h2>
         <p class="muted mb-5">{{ selectedQuery.hint }}</p>
         <v-form @submit.prevent="runQuery">
@@ -185,14 +173,7 @@ async function runQuery() {
             variant="outlined"
             required
           />
-          <v-btn
-            type="submit"
-            color="primary"
-            :loading="loading"
-            prepend-icon="mdi-magnify"
-          >
-            Выполнить запрос
-          </v-btn>
+          <v-btn type="submit" color="primary" :loading="loading">Показать</v-btn>
         </v-form>
         <v-divider class="my-6" />
         <h3 class="section-title mb-4" style="font-size: 17px">Результат</h3>
@@ -213,13 +194,9 @@ async function runQuery() {
           </table>
         </div>
         <div v-else-if="results" class="empty-state">
-          <v-icon icon="mdi-database-search-outline" size="42" />
-          <p>По выбранным условиям записей нет</p>
+          По выбранным условиям записей нет
         </div>
-        <div v-else class="empty-state">
-          <v-icon icon="mdi-chart-box-outline" size="42" />
-          <p>Результат появится после выполнения запроса</p>
-        </div>
+        <div v-else class="empty-state">Выберите параметры и нажмите «Показать»</div>
       </v-card>
     </v-col>
   </v-row>

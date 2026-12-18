@@ -56,11 +56,11 @@ const vuetify = createVuetify({
       newspaper: {
         dark: false,
         colors: {
-          primary: '#1e5547',
-          secondary: '#a66b3f',
-          background: '#f5f3ed',
+          primary: '#1F3A5F',
+          secondary: '#5B6778',
+          background: '#F4F6F9',
           surface: '#ffffff',
-          error: '#ae4a42',
+          error: '#B3261E',
         },
       },
     },

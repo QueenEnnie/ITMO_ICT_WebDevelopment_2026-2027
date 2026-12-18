@@ -1,5 +1,5 @@
 <script setup>
-import { computed, inject, onMounted, reactive, ref, watch } from 'vue'
+import { computed, inject, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { all, apiError, auth, create, formatDate, list, request, update } from '../api'
 
 const notify = inject('notify')
@@ -9,6 +9,7 @@ const issues = ref([])
 const papers = ref([])
 const selected = ref(null)
 const detail = ref(null)
+const detailSection = ref(null)
 const page = ref(1)
 const loading = ref(false)
 const saving = ref(false)
@@ -55,10 +56,14 @@ async function load() {
 watch(page, load)
 onMounted(load)
 
-async function selectHouse(id) {
+async function selectHouse(id, scrollToDetail = false) {
   try {
     detail.value = await request(`/api/printing-houses/${id}/details`)
     selected.value = detail.value
+    if (scrollToDetail) {
+      await nextTick()
+      detailSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   } catch (e) {
     notify(apiError(e), 'error')
   }
@@ -149,7 +154,6 @@ async function closeHouse() {
 </script>
 
 <template>
-  <div class="eyebrow">ПЕЧАТНЫЕ ПЛОЩАДКИ</div>
   <div class="d-flex justify-space-between align-center flex-wrap ga-3 mb-1">
     <h1 class="page-title">Типографии и тиражи</h1>
     <v-btn
@@ -162,10 +166,11 @@ async function closeHouse() {
     </v-btn>
   </div>
   <p class="page-subtitle">
-    Планирование печати, отметка готовности и перенос плановых тиражей при закрытии.
+    Выберите типографию из списка для просмотра тиражей, планирования печати и переноса
+    при закрытии.
   </p>
   <v-row>
-    <v-col cols="12" md="5">
+    <v-col cols="12">
       <v-card class="surface-card">
         <div class="pa-5"><h2 class="section-title">Типографии</h2></div>
         <v-progress-linear v-if="loading" indeterminate color="primary" />
@@ -175,13 +180,12 @@ async function closeHouse() {
             :key="house.id"
             :title="house.name"
             :subtitle="house.address"
-            @click="selectHouse(house.id)"
+            @click="selectHouse(house.id, true)"
           >
             <template #append>
               <v-chip
                 size="x-small"
-                :color="house.closed_at ? 'error' : 'primary'"
-                variant="tonal"
+                :class="house.closed_at ? 'closed-chip' : 'neutral-chip'"
               >
                 {{ house.closed_at ? 'Закрыта' : 'Работает' }}
               </v-chip>
@@ -190,114 +194,113 @@ async function closeHouse() {
         </v-list>
         <div v-else-if="!loading" class="empty-state">Типографий пока нет</div>
         <div class="pa-4 d-flex justify-space-between">
-          <v-btn variant="tonal" :disabled="page === 1" @click="page--">Назад</v-btn>
-          <v-btn variant="tonal" :disabled="houses.length < 20" @click="page++">
+          <v-btn variant="outlined" :disabled="page === 1" @click="page--">Назад</v-btn>
+          <v-btn variant="outlined" :disabled="houses.length < 20" @click="page++">
             Далее
           </v-btn>
         </div>
       </v-card>
     </v-col>
-    <v-col cols="12" md="7">
-      <v-card v-if="detail" class="surface-card detail-card pa-6">
-        <div class="eyebrow">КАРТОЧКА ТИПОГРАФИИ</div>
-        <div class="d-flex justify-space-between flex-wrap ga-2">
-          <h2 class="section-title">{{ detail.name }}</h2>
-          <v-chip :color="detail.closed_at ? 'error' : 'primary'" variant="tonal">
-            {{ detail.closed_at ? 'Закрыта' : 'Действует' }}
-          </v-chip>
-        </div>
-        <p class="muted mt-2">{{ detail.address }}</p>
-        <div v-if="auth.user?.role === 'operator'" class="page-actions my-5">
-          <v-btn
-            size="small"
-            variant="tonal"
-            color="primary"
-            @click="openHouse(detail)"
-          >
-            Изменить
-          </v-btn>
-          <v-btn
-            v-if="!detail.closed_at"
-            size="small"
-            color="primary"
-            @click="runDialog = true"
-          >
-            Запланировать тираж
-          </v-btn>
-          <v-btn
-            v-if="!detail.closed_at"
-            size="small"
-            color="error"
-            variant="tonal"
-            @click="openClosure"
-          >
-            Закрыть
-          </v-btn>
-        </div>
-        <v-divider class="mb-4" />
-        <h3 class="section-title mb-3" style="font-size: 17px">Тиражи</h3>
-        <div v-if="detail.print_runs?.length" class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Газета и дата</th>
-                <th>Экземпляры</th>
-                <th>Статус</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="run in detail.print_runs" :key="run.id">
-                <td>
-                  <strong>{{ run.newspaper }}</strong>
-                  <div class="muted">{{ formatDate(run.issue_date) }}</div>
-                </td>
-                <td class="mono">{{ run.quantity }}</td>
-                <td>
-                  <v-chip
-                    size="x-small"
-                    :color="
-                      run.status === 'printed'
-                        ? 'primary'
-                        : run.status === 'cancelled'
-                          ? 'error'
-                          : 'secondary'
-                    "
-                    variant="tonal"
-                  >
-                    {{
-                      run.status === 'printed'
-                        ? 'Напечатан'
-                        : run.status === 'cancelled'
-                          ? 'Отменён'
-                          : 'План'
-                    }}
-                  </v-chip>
-                </td>
-                <td>
-                  <v-btn
-                    v-if="
-                      auth.user?.role === 'operator' &&
-                      run.status === 'planned' &&
-                      !detail.closed_at
-                    "
-                    size="small"
-                    variant="text"
-                    color="primary"
-                    @click="complete(run)"
-                  >
-                    Готово
-                  </v-btn>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p v-else class="muted">Тиражей пока нет.</p>
-      </v-card>
-      <v-card v-else class="surface-card empty-state">
-        Выберите типографию из списка
-      </v-card>
+    <v-col v-if="detail" cols="12">
+      <section ref="detailSection">
+        <v-card class="surface-card pa-6">
+          <div class="eyebrow">КАРТОЧКА ТИПОГРАФИИ</div>
+          <div class="d-flex justify-space-between flex-wrap ga-2">
+            <h2 class="section-title">{{ detail.name }}</h2>
+            <v-chip :class="detail.closed_at ? 'closed-chip' : 'neutral-chip'">
+              {{ detail.closed_at ? 'Закрыта' : 'Действует' }}
+            </v-chip>
+          </div>
+          <p class="muted mt-2">{{ detail.address }}</p>
+          <div v-if="auth.user?.role === 'operator'" class="page-actions my-5">
+            <v-btn
+              size="small"
+              variant="tonal"
+              color="primary"
+              @click="openHouse(detail)"
+            >
+              Изменить
+            </v-btn>
+            <v-btn
+              v-if="!detail.closed_at"
+              size="small"
+              color="primary"
+              @click="runDialog = true"
+            >
+              Запланировать тираж
+            </v-btn>
+            <v-btn
+              v-if="!detail.closed_at"
+              size="small"
+              color="error"
+              variant="tonal"
+              @click="openClosure"
+            >
+              Закрыть
+            </v-btn>
+          </div>
+          <v-divider class="mb-4" />
+          <h3 class="section-title mb-3" style="font-size: 17px">Тиражи</h3>
+          <div v-if="detail.print_runs?.length" class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Газета и дата</th>
+                  <th>Экземпляры</th>
+                  <th>Статус</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="run in detail.print_runs" :key="run.id">
+                  <td>
+                    <strong>{{ run.newspaper }}</strong>
+                    <div class="muted">{{ formatDate(run.issue_date) }}</div>
+                  </td>
+                  <td class="mono">{{ run.quantity }}</td>
+                  <td>
+                    <v-chip
+                      size="x-small"
+                      :color="
+                        run.status === 'printed'
+                          ? 'primary'
+                          : run.status === 'cancelled'
+                            ? 'error'
+                            : 'secondary'
+                      "
+                      variant="tonal"
+                    >
+                      {{
+                        run.status === 'printed'
+                          ? 'Напечатан'
+                          : run.status === 'cancelled'
+                            ? 'Отменён'
+                            : 'План'
+                      }}
+                    </v-chip>
+                  </td>
+                  <td>
+                    <v-btn
+                      v-if="
+                        auth.user?.role === 'operator' &&
+                        run.status === 'planned' &&
+                        !detail.closed_at
+                      "
+                      size="small"
+                      variant="text"
+                      color="primary"
+                      @click="complete(run)"
+                    >
+                      Готово
+                    </v-btn>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p v-else class="muted">Тиражей пока нет.</p>
+        </v-card>
+      </section>
     </v-col>
   </v-row>
   <v-dialog v-model="houseDialog" max-width="520">

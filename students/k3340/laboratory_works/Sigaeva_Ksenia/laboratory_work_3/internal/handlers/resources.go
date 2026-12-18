@@ -389,8 +389,15 @@ func (a *api) createAllocation(w http.ResponseWriter, r *http.Request, v map[str
 	err = tx.QueryRow(ctx, `
 		INSERT INTO allocations (print_run_id, demand_id, quantity)
 		VALUES ($1, $2, $3)
+		ON CONFLICT (print_run_id, demand_id) DO UPDATE
+		SET quantity = allocations.quantity + EXCLUDED.quantity
+		WHERE allocations.status = 'planned'
 		RETURNING row_to_json(allocations)
 	`, runID, demandID, n).Scan(&b)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeJSON(w, 409, map[string]string{"error": "allocation already dispatched"})
+		return
+	}
 	if err != nil {
 		writeJSON(w, 409, map[string]string{"error": "invalid or conflicting data"})
 		return

@@ -30,8 +30,10 @@ const currentRuns = computed(() =>
   ),
 )
 const currentAllocations = computed(() =>
-  allocations.value.filter((item) =>
-    currentRuns.value.some((run) => run.id === item.print_run_id),
+  allocations.value.filter(
+    (item) =>
+      item.status !== 'cancelled' &&
+      currentRuns.value.some((run) => run.id === item.print_run_id),
   ),
 )
 const totalDemand = computed(() =>
@@ -52,7 +54,7 @@ const demandOptions = computed(() =>
   currentDemands.value
     .filter((demand) => demandRemaining(demand.id) > 0)
     .map((demand) => ({
-      title: `№ ${officeNumber(demand.post_office_id)} · остаток ${demandRemaining(demand.id)} экз.`,
+      title: `${officeLabel(demand.post_office_id)} · остаток ${demandRemaining(demand.id)} экз.`,
       value: demand.id,
     })),
 )
@@ -65,6 +67,10 @@ function houseName(id) {
 }
 function officeNumber(id) {
   return offices.value.find((item) => item.id === id)?.number || id
+}
+function officeLabel(id) {
+  const number = String(officeNumber(id))
+  return /^(№|Отделение\b)/i.test(number) ? number : `№ ${number}`
 }
 function runRemaining(id) {
   return (
@@ -83,7 +89,7 @@ function demandRemaining(id) {
   )
 }
 function demandOffice(id) {
-  return officeNumber(demands.value.find((item) => item.id === id)?.post_office_id)
+  return officeLabel(demands.value.find((item) => item.id === id)?.post_office_id)
 }
 function allocationHouse(id) {
   return houseName(runs.value.find((item) => item.id === id)?.printing_house_id)
@@ -150,9 +156,20 @@ async function dispatch(allocation) {
 </script>
 
 <template>
-  <div class="eyebrow">ПЛАН И ОТПРАВКА</div>
-  <div class="d-flex justify-space-between align-center flex-wrap ga-3 mb-1">
-    <h1 class="page-title">Распределение выпусков</h1>
+  <h1 class="page-title">Распределение выпусков</h1>
+  <p class="page-subtitle">
+    Выберите выпуск, затем назначьте экземпляры из тиражей отделениям.
+  </p>
+  <div class="d-flex align-center flex-wrap ga-3 mb-4">
+    <v-select
+      v-model="issueId"
+      :items="issueOptions"
+      label="Выпуск газеты"
+      variant="outlined"
+      density="comfortable"
+      style="max-width: 500px; min-width: 260px"
+      hide-details
+    />
     <v-btn
       v-if="auth.user?.role === 'operator'"
       color="primary"
@@ -163,26 +180,13 @@ async function dispatch(allocation) {
       Назначить экземпляры
     </v-btn>
   </div>
-  <p class="page-subtitle">
-    Выберите выпуск и сопоставьте потребности отделений с тиражами типографий. Один
-    выпуск может поступать из нескольких типографий.
-  </p>
-  <v-select
-    v-model="issueId"
-    :items="issueOptions"
-    label="Выпуск газеты"
-    variant="outlined"
-    density="comfortable"
-    style="max-width: 500px"
-    class="mb-4"
-  />
   <v-progress-linear v-if="loading" indeterminate color="primary" class="mb-4" />
   <template v-if="issueId">
     <v-row class="mb-3">
       <v-col cols="12" sm="4">
         <v-card class="surface-card metric-card pa-5">
-          <div class="muted">Потребность отделений</div>
-          <div class="page-title mt-3" style="font-size: 30px">
+          <div class="muted">Потребность</div>
+          <div class="metric-value mt-3">
             {{ totalDemand }}
             <span style="font-size: 15px">экз.</span>
           </div>
@@ -191,7 +195,7 @@ async function dispatch(allocation) {
       <v-col cols="12" sm="4">
         <v-card class="surface-card metric-card pa-5">
           <div class="muted">Назначено</div>
-          <div class="page-title mt-3" style="font-size: 30px">
+          <div class="metric-value mt-3">
             {{ totalAssigned }}
             <span style="font-size: 15px">экз.</span>
           </div>
@@ -200,7 +204,10 @@ async function dispatch(allocation) {
       <v-col cols="12" sm="4">
         <v-card class="surface-card metric-card pa-5">
           <div class="muted">Не распределено</div>
-          <div class="page-title mt-3" style="font-size: 30px">
+          <div
+            class="metric-value mt-3"
+            :class="{ shortage: totalDemand > totalAssigned }"
+          >
             {{ Math.max(0, totalDemand - totalAssigned) }}
             <span style="font-size: 15px">экз.</span>
           </div>
@@ -217,21 +224,15 @@ async function dispatch(allocation) {
                 <tr>
                   <th>Отделение</th>
                   <th>Нужно</th>
-                  <th>Осталось</th>
+                  <th>Не хватает</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="demand in currentDemands" :key="demand.id">
-                  <td>№ {{ officeNumber(demand.post_office_id) }}</td>
+                  <td>{{ officeLabel(demand.post_office_id) }}</td>
                   <td>{{ demand.quantity }}</td>
-                  <td>
-                    <v-chip
-                      size="small"
-                      :color="demandRemaining(demand.id) ? 'secondary' : 'primary'"
-                      variant="tonal"
-                    >
-                      {{ demandRemaining(demand.id) }}
-                    </v-chip>
+                  <td :class="{ shortage: demandRemaining(demand.id) > 0 }">
+                    {{ demandRemaining(demand.id) }}
                   </td>
                 </tr>
               </tbody>
@@ -246,17 +247,23 @@ async function dispatch(allocation) {
               <thead>
                 <tr>
                   <th>Типография</th>
+                  <th>№ тиража</th>
                   <th>Тираж</th>
-                  <th>Осталось</th>
+                  <th>Свободно</th>
                   <th>Статус</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="run in currentRuns" :key="run.id">
                   <td>{{ houseName(run.printing_house_id) }}</td>
+                  <td>{{ run.id }}</td>
                   <td>{{ run.quantity }}</td>
                   <td>{{ runRemaining(run.id) }}</td>
-                  <td>{{ run.status === 'printed' ? 'Напечатан' : 'План' }}</td>
+                  <td>
+                    <span class="neutral-badge">
+                      {{ run.status === 'printed' ? 'Напечатан' : 'План' }}
+                    </span>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -271,7 +278,8 @@ async function dispatch(allocation) {
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Типография → почта</th>
+                  <th>Типография</th>
+                  <th>Отделение</th>
                   <th>Кол-во</th>
                   <th>Статус</th>
                   <th></th>
@@ -280,19 +288,19 @@ async function dispatch(allocation) {
               <tbody>
                 <tr v-for="allocation in currentAllocations" :key="allocation.id">
                   <td>
-                    <strong>{{ allocationHouse(allocation.print_run_id) }}</strong>
-                    <div class="muted">
-                      → отделение № {{ demandOffice(allocation.demand_id) }}
-                    </div>
+                    {{ allocationHouse(allocation.print_run_id) }} · №
+                    {{ allocation.print_run_id }}
                   </td>
+                  <td>{{ demandOffice(allocation.demand_id) }}</td>
                   <td>{{ allocation.quantity }}</td>
                   <td>
                     <v-chip
                       size="x-small"
-                      :color="
-                        allocation.status === 'dispatched' ? 'primary' : 'secondary'
+                      :class="
+                        allocation.status === 'dispatched'
+                          ? 'sent-chip'
+                          : 'neutral-chip'
                       "
-                      variant="tonal"
                     >
                       {{ allocation.status === 'dispatched' ? 'Отправлено' : 'План' }}
                     </v-chip>
@@ -328,7 +336,10 @@ async function dispatch(allocation) {
   <v-dialog v-model="dialog" max-width="550">
     <v-card class="pa-6">
       <h2 class="section-title mb-2">Назначить экземпляры</h2>
-      <p class="muted mb-5">Выберите плановый тираж и потребность этого же выпуска.</p>
+      <p class="muted mb-5">
+        Выберите плановый тираж и потребность этого же выпуска. Если направление уже
+        запланировано, количество добавится к нему.
+      </p>
       <v-form @submit.prevent="addAllocation">
         <v-select
           v-model="form.print_run_id"

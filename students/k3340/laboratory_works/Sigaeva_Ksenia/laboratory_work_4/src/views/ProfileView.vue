@@ -1,10 +1,8 @@
 <script setup>
 import { inject, reactive, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import { auth, apiError, clearToken, request } from '../api'
+import { auth, apiError, request } from '../api'
 
 const notify = inject('notify')
-const router = useRouter()
 const profile = reactive({ username: '', name: '' })
 const passwords = reactive({ current_password: '', new_password: '' })
 const busy = ref(false)
@@ -43,32 +41,15 @@ async function changePassword() {
     passwordBusy.value = false
   }
 }
-
-async function logout() {
-  try {
-    await request('/api/auth/logout', { method: 'POST' })
-  } catch {}
-  clearToken()
-  router.push('/login')
-}
 </script>
 
 <template>
-  <div class="eyebrow">УЧЁТНАЯ ЗАПИСЬ</div>
-  <h1 class="page-title">Мой профиль</h1>
-  <p class="page-subtitle">
-    Здесь можно изменить имя, логин и пароль. Ваша роль задаётся администратором
-    системы.
-  </p>
+  <h1 class="page-title">Профиль</h1>
+  <p class="page-subtitle">Роль назначает администратор.</p>
   <v-row>
-    <v-col cols="12" md="7">
+    <v-col cols="12" md="6">
       <v-card class="surface-card pa-6 mb-5">
-        <div class="d-flex justify-space-between align-center mb-5">
-          <h2 class="section-title">Личные данные</h2>
-          <v-chip color="primary" variant="tonal">
-            {{ auth.user?.role === 'operator' ? 'Оператор' : 'Читатель' }}
-          </v-chip>
-        </div>
+        <h2 class="section-title mb-5">Личные данные</h2>
         <v-form @submit.prevent="saveProfile">
           <v-text-field
             v-model="profile.name"
@@ -87,6 +68,8 @@ async function logout() {
           <v-btn type="submit" color="primary" :loading="busy">Сохранить</v-btn>
         </v-form>
       </v-card>
+    </v-col>
+    <v-col cols="12" md="6">
       <v-card class="surface-card pa-6">
         <h2 class="section-title mb-5">Смена пароля</h2>
         <v-form @submit.prevent="changePassword">
@@ -106,23 +89,10 @@ async function logout() {
             required
             class="mb-2"
           />
-          <v-btn type="submit" color="primary" variant="tonal" :loading="passwordBusy">
+          <v-btn type="submit" color="primary" :loading="passwordBusy">
             Изменить пароль
           </v-btn>
         </v-form>
-      </v-card>
-    </v-col>
-    <v-col cols="12" md="5">
-      <v-card class="surface-card pa-6">
-        <h2 class="section-title mb-3">Сеанс</h2>
-        <p class="muted">
-          Вы вошли как
-          <strong>{{ auth.user?.username }}</strong>
-          . Выход завершит текущий сеанс и отзовёт токен.
-        </p>
-        <v-btn color="error" variant="tonal" prepend-icon="mdi-logout" @click="logout">
-          Выйти
-        </v-btn>
       </v-card>
     </v-col>
   </v-row>

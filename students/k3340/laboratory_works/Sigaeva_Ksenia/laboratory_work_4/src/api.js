@@ -99,6 +99,8 @@ export function apiError(error) {
       'Запись связана с другими данными и не может быть удалена',
     'quantity exceeds print run or demand':
       'Количество превышает остаток тиража или потребности',
+    'allocation already dispatched':
+      'Экземпляры по этому направлению уже отправлены. Выберите другой тираж.',
     'invalid print run or demand':
       'Тираж и потребность должны относиться к одному выпуску',
     'complete pending deliveries first':

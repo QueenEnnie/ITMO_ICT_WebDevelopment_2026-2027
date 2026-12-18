@@ -10,6 +10,7 @@ const registerMode = computed(() => route.path === '/register')
 const form = reactive({ username: '', name: '', password: '' })
 const busy = ref(false)
 const error = ref('')
+const showPassword = ref(false)
 
 async function submit() {
   error.value = ''
@@ -51,31 +52,17 @@ async function submit() {
 
 <template>
   <div class="auth-card">
-    <div class="auth-brand">
-      Тираж
-      <span class="muted" style="font-size: 15px; font-weight: 500">
-        / рабочая система
-      </span>
-    </div>
-    <v-card class="surface-card pa-6 pa-sm-8">
-      <div class="eyebrow">{{ registerMode ? 'Новый аккаунт' : 'С возвращением' }}</div>
-      <h1 class="page-title" style="font-size: 30px">
-        {{ registerMode ? 'Регистрация' : 'Вход в систему' }}
-      </h1>
-      <p class="muted mb-6">
-        {{
-          registerMode
-            ? 'Создайте аккаунт читателя для просмотра данных.'
-            : 'Войдите, чтобы работать с газетами и распределением.'
-        }}
-      </p>
+    <div class="auth-brand">Система распределения</div>
+    <v-card class="auth-panel pa-6 pa-sm-8">
+      <h1 class="auth-title">{{ registerMode ? 'Регистрация' : 'Вход' }}</h1>
       <v-alert v-if="error" type="error" variant="tonal" class="mb-5">
         {{ error }}
       </v-alert>
       <v-form @submit.prevent="submit">
         <v-text-field
           v-model="form.username"
-          label="Логин"
+          placeholder="Логин"
+          aria-label="Логин"
           autocomplete="username"
           variant="outlined"
           density="comfortable"
@@ -84,7 +71,8 @@ async function submit() {
         <v-text-field
           v-if="registerMode"
           v-model="form.name"
-          label="Ваше имя"
+          placeholder="Ваше имя"
+          aria-label="Ваше имя"
           autocomplete="name"
           variant="outlined"
           density="comfortable"
@@ -92,8 +80,11 @@ async function submit() {
         />
         <v-text-field
           v-model="form.password"
-          label="Пароль"
-          type="password"
+          placeholder="Пароль"
+          aria-label="Пароль"
+          :type="showPassword ? 'text' : 'password'"
+          :append-inner-icon="showPassword ? 'mdi-eye-off-outline' : 'mdi-eye-outline'"
+          @click:append-inner="showPassword = !showPassword"
           :autocomplete="registerMode ? 'new-password' : 'current-password'"
           variant="outlined"
           density="comfortable"
@@ -103,10 +94,10 @@ async function submit() {
           {{ registerMode ? 'Зарегистрироваться' : 'Войти' }}
         </v-btn>
       </v-form>
-      <div class="text-center mt-6">
+      <div class="auth-links text-center mt-6">
         <span class="muted">
           {{ registerMode ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?' }}
-        </span>
+        </span>&nbsp;
         <router-link :to="registerMode ? '/login' : '/register'">
           {{ registerMode ? 'Войти' : 'Зарегистрироваться' }}
         </router-link>
